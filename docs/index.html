@@ -18,15 +18,17 @@
 
 <br><br>
 
-<input type="number"
-       id="bedrag"
-       placeholder="Bedrag">
+<input
+    type="number"
+    id="bedrag"
+    placeholder="Bedrag">
 
 <br><br>
 
-<input type="text"
-       id="omschrijving"
-       placeholder="Omschrijving">
+<input
+    type="text"
+    id="omschrijving"
+    placeholder="Omschrijving">
 
 <br><br>
 
@@ -36,33 +38,48 @@
 
 async function opslaan() {
 
-const data = {
-    categorie:
-      document.getElementById('categorie').value,
+    const data = {
+        Categorie: document.getElementById('categorie').value,
+        Bedrag: Number(document.getElementById('bedrag').value),
+        Omschrijving: document.getElementById('omschrijving').value
+    };
 
-    bedrag:
-      Number(document.getElementById('bedrag').value),
+    try {
 
-    omschrijving:
-      document.getElementById('omschrijving').value
-};
+        const response = await fetch(
+            'https://vqmmswbalafwschiabyu.supabase.co/rest/v1/Uitgaven',
+            {
+                method: 'POST',
+                headers: {
+                    'apikey': 'sb_publishable_1oEzFBRv_rFAmvYbE3voXg_NvJclPra',
+                    'Authorization': 'Bearer sb_publishable_1oEzFBRv_rFAmvYbE3voXg_NvJclPra',
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                },
+                body: JSON.stringify(data)
+            }
+        );
 
-await fetch(
-'https://vqmmswbalafwschiabyu.supabase.co/rest/v1//rest/v1/uitgaven',
-{
-method:'POST',
+        const result = await response.text();
 
-headers: {
-'apikey':'sb_publishable_1oEzFBRv_rFAmvYbE3voXg_NvJclPra',
-'Authorization':'Bearer sb_publishable_1oEzFBRv_rFAmvYbE3voXg_NvJclPra',
-'Content-Type':'application/json'
-},
+        console.log("Status:", response.status);
+        console.log(result);
 
-body: JSON.stringify(data)
-});
+        if (!response.ok) {
+            throw new Error(result);
+        }
 
-alert("Opgeslagen");
+        alert("Opgeslagen!");
 
+        document.getElementById('bedrag').value = '';
+        document.getElementById('omschrijving').value = '';
+
+    } catch (err) {
+
+        console.error(err);
+        alert("Fout: " + err.message);
+
+    }
 }
 
 </script>
