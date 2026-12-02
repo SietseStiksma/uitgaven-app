@@ -10,6 +10,9 @@ body {background-color: #000000;font-family: Arial, sans-serif;margin: 0;padding
 
 .container {max-width: 500px;margin: auto;background: white;padding: 20px;border-radius: 12px;box-shadow: 0 0 10px rgba(0,0,0,0.2);}
 
+.bedrag-container {display:flex;align-items:center;gap:8px;}
+.bedrag-container span {font-size:20px;font-weight:bold;}
+
 h2 {text-align: center;color: #333;}
 
 input,select,button {width: 100%;padding: 12px;margin-top: 10px;font-size: 18px;box-sizing: border-box;border:none;border-radius:8px;}
@@ -33,10 +36,13 @@ button:hover {background: #1976D2;}
 
 <br><br>
 
-<input
-    type="number"
-    id="bedrag"
-    placeholder="Bedrag">
+<div class="bedrag-container">
+    <span>€</span>
+    <input
+        type="number"
+        id="bedrag"
+        placeholder="0,00">
+</div>
 
 <br><br>
 
