@@ -3,7 +3,7 @@
   "short_name": "Uitgaven",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f2f2f2",
+  "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
